@@ -1,0 +1,18 @@
+{
+    "semi": true,
+    "trailingComma": "es5",
+    "importOrder": [
+        "^(rage-rpc)$",
+        "<THIRD_PARTY_MODULES>",
+        "^utils($|/)",
+        "^[./]"
+    ],
+    "importOrderSeparation": false,
+    "importOrderSortSpecifiers": true,
+    "plugins": [
+        "@trivago/prettier-plugin-sort-imports"
+    ],
+    "printWidth": 180,
+    "tabWidth": 4,
+    "useTabs": false
+}

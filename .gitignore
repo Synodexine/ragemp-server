@@ -1,0 +1,45 @@
+# Common
+.env
+*.log
+
+# DB
+db.sqlite3
+db.sqlite3-shm
+db.sqlite3-wal
+*.sqlite3
+
+# Python
+.pytest_cache/
+.mypy_cache/
+.venv/
+__pycache__/
+*.py[cod]
+
+# TS
+*.tsbuildinfo
+dist/
+build/
+node_modules/
+
+# IDE/Sysyem
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# RageMP
+.listcache
+client_packages/game_resources/dlcpacks
+logs/
+bin
+
+# build
+client_packages/cef
+client_packages/index.js
+packages/server/index.js
+packages/server/index.js.map
+
+*.zip
+*.dll
+*.exe
+*.gz

@@ -1,0 +1,36 @@
+{
+    "name": "_server",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "dev": "node --watch build.js",
+        "build": "node build.js",
+        "lint": "prettier --write .",
+        "grpc:generate": "node scripts/generateGrpc.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@grpc/grpc-js": "^1.14.4",
+        "@grpc/proto-loader": "^0.8.1",
+        "@ragempcommunity/types-server": "^2.1.9",
+        "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+        "@types/bcrypt": "^6.0.0",
+        "@types/lodash": "^4.17.24",
+        "@types/node": "^26.1.1",
+        "@types/pg": "^8.20.0",
+        "bcrypt": "^6.0.0",
+        "dotenv": "^17.4.2",
+        "dotenv-cli": "^11.0.0",
+        "esbuild": "^0.28.1",
+        "lodash": "^4.18.1",
+        "prettier": "^3.9.5",
+        "rage-rpc": "^0.4.0",
+        "reflect-metadata": "^0.2.2",
+        "typescript": "^7.0.2",
+        "zod": "^4.4.3"
+    },
+    "allowScripts": {}
+}

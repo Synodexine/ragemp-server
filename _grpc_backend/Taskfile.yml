@@ -1,0 +1,41 @@
+version: '3'
+
+vars:
+  PYTHON_BACKEND: ../.venv/Scripts/python.exe
+  PYTHON_COMMON: .venv/Scripts/python.exe
+  PROTO_DIR: ../_protobuf
+  GENERATED_DIR: backend/api/rpc/protobuf
+
+tasks:
+  runserver-local:
+    desc: "Run python grpc server local machine"
+    cmds:
+      - cd backend && {{ .PYTHON_BACKEND }} main.py
+
+  runserver:
+    desc: "Run Python gRPC server"
+    cmds:
+      - cd backend && python main.py
+
+  migrate-local:
+    desc: "Migrate TortoiseORM local machine"
+    cmds:
+      - cd backend && {{ .PYTHON_BACKEND }} -m tortoise -c config.TORTOISE_ORM migrate
+
+  migrate:
+    desc: "Migrate TortoiseORM"
+    cmds:
+      - cd backend && python -m tortoise -c config.TORTOISE_ORM migrate
+  
+  grpc:generate:
+    desc: "Generate Python gRPC code from protobuf definitions"
+    cmds:
+      - |
+        {{ .PYTHON_COMMON }} -m grpc_tools.protoc \
+          --proto_path={{ .PROTO_DIR }} \
+          --python_out={{ .GENERATED_DIR }} \
+          --pyi_out={{ .GENERATED_DIR }} \
+          --grpc_python_out={{ .GENERATED_DIR }} \
+          {{ .PROTO_DIR }}/auth.proto \
+          {{ .PROTO_DIR }}/player_data.proto \
+          {{ .PROTO_DIR }}/common/user.proto

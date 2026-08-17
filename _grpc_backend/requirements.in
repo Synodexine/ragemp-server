@@ -1,0 +1,8 @@
+grpcio>=1.82.1
+grpcio_tools>=1.82.1
+pydantic
+kink
+tortoise-orm
+aiosqlite
+tzdata
+bcrypt

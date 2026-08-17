@@ -1,0 +1,23 @@
+{
+  "name": "server-files",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "install:server": "cd packages/server && npm ci",
+    "install:client": "cd _client && npm ci",
+    "install:cef": "cd _cef && npm ci",
+    "install:all": "npm run install:server && npm run install:client && npm run install:cef",
+
+    "grpc:generate:server": "cd packages/server && npm run grpc:generate",
+
+    "build:server": "cd packages/server && npm run build",
+    "build:client": "cd _client && npm run build",
+    "build:cef": "cd _cef && npm run build",
+    "build": "npm run build:client && npm run build:cef && npm run build:server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
